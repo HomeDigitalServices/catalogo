@@ -142,6 +142,17 @@
     $("pEnviar").textContent = items.length ? "Pedir por WhatsApp" : "Agrega al menos un perfume";
   }
 
+  /* ---------- Fotos de un pedido (link del WhatsApp) ---------- */
+  function verFotos() {
+    const lista = P.leerFotos(location.hash).map(x => ({ prod: porId.get(x.id), cant: x.cant })).filter(x => x.prod);
+    if (!lista.length) return;
+    $("vItems").innerHTML = lista.map(({ prod: p, cant }) => `<li class="item">
+      <img src="${esc(p.img)}" alt="${esc(p.n)}" referrerpolicy="no-referrer" loading="lazy">
+      <div><p class="marca">${esc(p.m)}</p><b>${esc(p.n)}</b><div>Cantidad: ${cant}</div></div></li>`).join("");
+    abrir("verPed");
+  }
+  window.addEventListener("hashchange", () => { if (todos.length) verFotos(); });
+
   /* ---------- Capas ---------- */
   let ultimoFoco = null;
   function abrir(id) {
@@ -151,7 +162,8 @@
   }
   function cerrar(id) {
     $(id).hidden = true;
-    if ($("ficha").hidden && $("pedido").hidden) document.body.style.overflow = "";
+    if ($("ficha").hidden && $("pedido").hidden && $("verPed").hidden) document.body.style.overflow = "";
+    if (id === "verPed" && /ver=/.test(location.hash)) history.replaceState(null, "", location.pathname + location.search);
     if (ultimoFoco) ultimoFoco.focus();
   }
   let tAviso;
@@ -181,7 +193,7 @@
   });
   document.addEventListener("keydown", e => {
     if (e.key !== "Escape") return;
-    if (!$("ficha").hidden) cerrar("ficha"); else if (!$("pedido").hidden) cerrar("pedido");
+    if (!$("ficha").hidden) cerrar("ficha"); else if (!$("pedido").hidden) cerrar("pedido"); else if (!$("verPed").hidden) cerrar("verPed");
   });
   // Foto que no carga: recuadro con el nombre.
   document.addEventListener("error", e => {
@@ -252,6 +264,7 @@
       cargarGuardado(); pintarCuenta();
       $("estado").hidden = true; $("secPop").hidden = !pop.length; $("secTodo").hidden = false;
       aplicar();
+      verFotos();
     })
     .catch(() => { $("estado").textContent = "No pudimos cargar el catálogo. Revisa tu conexión y recarga la página."; });
 }

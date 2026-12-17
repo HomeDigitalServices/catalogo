@@ -27,27 +27,45 @@
 
   const ENTREGAS = { punto: "Coordinar un punto de entrega", envio: "Envío a domicilio (costo aparte)" };
 
+  const SITIO = "https://perfumes.homedigital.vip/";
+
+  // Link para ver las fotos del pedido: #ver=ID-cantidad.ID-cantidad
+  function enlaceFotos(items) {
+    return SITIO + "#ver=" + items.map(it => it.prod.id + "-" + it.cant).join(".");
+  }
+  function leerFotos(hash) {
+    const m = /(?:^|#|&)ver=([\d.\-]+)/.exec(hash || "");
+    if (!m) return [];
+    return m[1].split(".").map(x => x.split("-").map(Number))
+      .filter(([id, c]) => id > 0 && c > 0).map(([id, c]) => ({ id, cant: Math.min(99, c) }));
+  }
+
   function mensaje(items, plan, nombre, zona, entrega) {
     const t = totales(items, plan);
-    const lineas = ["Hola Inversiones Home, quiero hacer este pedido:", ""];
-    items.forEach((it, i) => {
+    const L = ["¡Hola, Inversiones Home! 👋", "Quiero hacer este pedido:", "", "🛍️ *Mi pedido*"];
+    items.forEach(it => {
       const precio = plan === "contado"
         ? colones(it.prod.p * it.cant)
         : plan + " pagos de " + colones(it.prod.q[plan] * it.cant);
-      lineas.push((i + 1) + ". " + it.prod.n + " x" + it.cant + " - " + precio);
+      L.push("• *" + it.prod.n.trim() + "*", "   x" + it.cant + " · " + precio);
     });
-    lineas.push("", "Forma de pago: " + textoPlan(t));
-    lineas.push("", "Nombre: " + (nombre || "").trim());
-    if (ENTREGAS[entrega]) lineas.push("Entrega: " + ENTREGAS[entrega]);
-    if ((zona || "").trim()) lineas.push("Zona de entrega: " + zona.trim());
-    return lineas.join("\n");
+    L.push("", "💳 *Forma de pago*", textoPlan(t));
+    const z = (zona || "").trim();
+    if (ENTREGAS[entrega] || z) {
+      L.push("", "🚚 *Entrega*");
+      if (ENTREGAS[entrega]) L.push(ENTREGAS[entrega]);
+      if (z) L.push(z);
+    }
+    L.push("", "👤 *Nombre*", (nombre || "").trim());
+    L.push("", "📸 *Ver fotos del pedido*", enlaceFotos(items));
+    return L.join("\n");
   }
 
   function enlaceWhatsApp(texto) {
-    return "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(texto);
+    return "https://api.whatsapp.com/send?phone=" + WHATSAPP + "&text=" + encodeURIComponent(texto);
   }
 
-  const api = { WHATSAPP, PLANES, ENTREGAS, colones, totales, textoPlan, mensaje, enlaceWhatsApp };
+  const api = { WHATSAPP, PLANES, ENTREGAS, SITIO, enlaceFotos, leerFotos, colones, totales, textoPlan, mensaje, enlaceWhatsApp };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else global.Pedido = api;
 })(this);
