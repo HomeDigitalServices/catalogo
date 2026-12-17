@@ -22,7 +22,7 @@
 
   function textoPlan(t) {
     if (t.plan === "contado") return "De contado: " + colones(t.total);
-    return t.semanas + " pagos semanales de " + colones(t.cuota) + " (total " + colones(t.total) + ")";
+    return t.semanas + " pagos semanales de " + colones(t.cuota);
   }
 
   const ENTREGAS = { punto: "Coordinar un punto de entrega", envio: "Envío a domicilio (costo aparte)" };
