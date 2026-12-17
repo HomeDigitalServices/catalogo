@@ -2,7 +2,7 @@
    La usan la página (app.js) y las pruebas (pruebas/test_pedido.js). */
 (function (global) {
   const WHATSAPP = "50660969455";
-  const PLANES = ["contado", "4", "8", "12"];
+  const PLANES = ["4", "8", "12", "contado"];
 
   function colones(n) {
     return "₡" + String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ".");

@@ -45,8 +45,8 @@
         <div class="b">
           <p class="marca">${esc(p.m)}</p>
           <h3>${esc(p.n)}</h3>
-          <div class="precio">${$$(p.p)}</div>
-          <div class="semana">o desde <b>${$$(p.q["12"])}</b> por semana</div>
+          <div class="precio"><small class="desde">Desde</small>${$$(p.q["12"])}<small> /semana</small></div>
+          <div class="semana">o ${$$(p.p)} de contado</div>
         </div>
       </button>
       <div class="b" style="padding-top:0"><button type="button" class="agregar" data-agregar="${p.id}">Agregar</button></div>
@@ -86,8 +86,8 @@
   /* ---------- Ficha ---------- */
   function filasPlanes(p, cant) {
     const c = cant || 1;
-    return `<div class="plan contado"><div>De contado</div><b>${$$(p.p * c)}</b></div>` +
-      ["4", "8", "12"].map(s => `<div class="plan"><div><b>${s} pagos de ${$$(p.q[s] * c)}</b></div><span>por semana</span></div>`).join("");
+    return ["4", "8", "12"].map(s => `<div class="plan semanal"><div><b>${s} pagos de ${$$(p.q[s] * c)}</b>${s === "12" ? ' <em class="facil">Cuota más baja</em>' : ""}</div><span>por semana</span></div>`).join("") +
+      `<div class="plan contado"><div>De contado</div><b>${$$(p.p * c)}</b></div>`;
   }
   function abrirFicha(id) {
     fichaProd = porId.get(id); fichaCant = 1;

@@ -113,7 +113,12 @@ h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.08;margin:0}
 .plan{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--blanco);border:1px solid var(--arena);border-radius:12px;padding:10px 12px;font-size:15px}
 .plan b{color:var(--ciruela)}
 .plan span{color:var(--gris);font-size:13px;text-align:right}
-.plan.contado b{font-size:20px}
+.plan.contado{background:transparent}
+.plan.contado b{font-size:16px;color:var(--tinta)}
+.plan.semanal b{font-size:18px}
+.facil{display:inline-block;font-style:normal;font-size:11px;font-weight:700;color:#fff;background:#1E7A46;border-radius:999px;padding:2px 8px;margin-left:4px;vertical-align:middle}
+.precio small{font-size:12px;font-weight:600;color:var(--gris)}
+.precio .desde{display:block;font-size:11px;line-height:1.2;text-transform:uppercase;letter-spacing:.04em}
 .cant{display:flex;align-items:center;gap:12px;margin:16px 0}
 .cant span{font-weight:600;color:var(--gris);margin-right:auto}
 .cant button,.item .mm button{width:44px;height:44px;border-radius:50%;border:1px solid var(--arena);background:var(--blanco);font-size:22px;color:var(--ciruela)}
