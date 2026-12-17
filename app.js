@@ -211,15 +211,18 @@
   $("popPrev").addEventListener("click", () => $("pop").scrollBy({ left: -$("pop").clientWidth * 0.9 }));
   $("popNext").addEventListener("click", () => $("pop").scrollBy({ left: $("pop").clientWidth * 0.9 }));
 
+  document.querySelectorAll('input[name="entrega"]').forEach(r => r.addEventListener("change", () => { $("pError").hidden = true; }));
   $("pForm").addEventListener("submit", e => {
     e.preventDefault();
     const items = itemsPedido(), nombre = $("pNombre").value.trim();
     const err = $("pError");
     if (!items.length) { err.textContent = "Agrega al menos un perfume."; err.hidden = false; return; }
     if (!nombre) { err.textContent = "Escribe tu nombre para que sepamos quién hace el pedido."; err.hidden = false; $("pNombre").focus(); return; }
+    const sel = document.querySelector('input[name="entrega"]:checked');
+    if (!sel) { err.textContent = "Elige cómo quieres recibir tu pedido."; err.hidden = false; $("eaPunto").focus(); return; }
     err.hidden = true;
-    try { localStorage.setItem("ih_cliente_v1", JSON.stringify({ nombre, zona: $("pZona").value.trim() })); } catch (x) { /* sin memoria */ }
-    window.location.href = P.enlaceWhatsApp(P.mensaje(items, pedido.plan, nombre, $("pZona").value));
+    try { localStorage.setItem("ih_cliente_v1", JSON.stringify({ nombre, zona: $("pZona").value.trim(), entrega: sel.value })); } catch (x) { /* sin memoria */ }
+    window.location.href = P.enlaceWhatsApp(P.mensaje(items, pedido.plan, nombre, $("pZona").value, sel.value));
   });
 
   /* ---------- Inicio ---------- */
@@ -228,7 +231,11 @@
   $("tipos").innerHTML = TIPOS.map(([v, t]) => `<button type="button" data-tipo="${esc(v)}" aria-pressed="${v === ""}">${esc(t)}</button>`).join("");
   try {
     const c = JSON.parse(localStorage.getItem("ih_cliente_v1") || "null");
-    if (c) { $("pNombre").value = c.nombre || ""; $("pZona").value = c.zona || ""; }
+    if (c) {
+      $("pNombre").value = c.nombre || ""; $("pZona").value = c.zona || "";
+      const r = c.entrega === "punto" ? $("eaPunto") : c.entrega === "envio" ? $("eaEnvio") : null;
+      if (r) r.checked = true;
+    }
   } catch (x) { /* sin memoria */ }
 
   fetch("productos.json")

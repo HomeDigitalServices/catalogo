@@ -25,7 +25,9 @@
     return t.semanas + " pagos semanales de " + colones(t.cuota) + " (total " + colones(t.total) + ")";
   }
 
-  function mensaje(items, plan, nombre, zona) {
+  const ENTREGAS = { punto: "Coordinar un punto de entrega", envio: "Envío a domicilio (costo aparte)" };
+
+  function mensaje(items, plan, nombre, zona, entrega) {
     const t = totales(items, plan);
     const lineas = ["Hola Inversiones Home, quiero hacer este pedido:", ""];
     items.forEach((it, i) => {
@@ -36,6 +38,7 @@
     });
     lineas.push("", "Forma de pago: " + textoPlan(t));
     lineas.push("", "Nombre: " + (nombre || "").trim());
+    if (ENTREGAS[entrega]) lineas.push("Entrega: " + ENTREGAS[entrega]);
     if ((zona || "").trim()) lineas.push("Zona de entrega: " + zona.trim());
     return lineas.join("\n");
   }
@@ -44,7 +47,7 @@
     return "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(texto);
   }
 
-  const api = { WHATSAPP, PLANES, colones, totales, textoPlan, mensaje, enlaceWhatsApp };
+  const api = { WHATSAPP, PLANES, ENTREGAS, colones, totales, textoPlan, mensaje, enlaceWhatsApp };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else global.Pedido = api;
 })(this);
