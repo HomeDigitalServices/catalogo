@@ -87,7 +87,7 @@
   function filasPlanes(p, cant) {
     const c = cant || 1;
     return `<div class="plan contado"><div>De contado</div><b>${$$(p.p * c)}</b></div>` +
-      ["4", "8", "12"].map(s => `<div class="plan"><div><b>${s} pagos de ${$$(p.q[s] * c)}</b></div><span>por semana · total ${$$(p.q[s] * c * Number(s))}</span></div>`).join("");
+      ["4", "8", "12"].map(s => `<div class="plan"><div><b>${s} pagos de ${$$(p.q[s] * c)}</b></div><span>por semana</span></div>`).join("");
   }
   function abrirFicha(id) {
     fichaProd = porId.get(id); fichaCant = 1;
@@ -135,7 +135,7 @@
       </div></li>`).join("");
     $("pPlanes").innerHTML = P.PLANES.map(pl => {
       const t = P.totales(items, pl);
-      const der = pl === "contado" ? `<b>${$$(t.total)}</b>` : `<span><b>${$$(t.cuota)}</b> por semana<br>total ${$$(t.total)}</span>`;
+      const der = pl === "contado" ? `<b>${$$(t.total)}</b>` : `<span><b>${$$(t.cuota)}</b> por semana</span>`;
       return `<button type="button" class="plan" role="radio" aria-checked="${pl === pedido.plan}" data-plan="${pl}"><div>${PLANES_TXT[pl]}</div>${der}</button>`;
     }).join("");
     $("pEnviar").disabled = items.length === 0;
