@@ -53,10 +53,10 @@ h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.08;margin:0}
 .chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px}
 .chips button{flex:none;height:40px;border-radius:20px;border:1px solid var(--arena);background:var(--blanco);padding:0 16px;font-weight:600;font-size:14px;color:var(--tinta)}
 .chips button[aria-pressed="true"]{background:var(--ciruela);border-color:var(--ciruela);color:var(--blanco)}
-.filtros{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+.filtros{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:12px}
 .filtros label{display:grid;gap:4px;font-size:13px;font-weight:600;color:var(--gris)}
 .filtros select{height:44px;border-radius:10px;border:1px solid var(--arena);background:var(--blanco);padding:0 10px;font-size:16px;color:var(--tinta);width:100%}
-@media(max-width:560px){.filtros{grid-template-columns:1fr 1fr}.filtros label:last-child{grid-column:1/-1}}
+@media(max-width:560px){.filtros{grid-template-columns:1fr 1fr}}
 .conteo{color:var(--gris);font-size:14px;margin:14px 0 10px}
 
 /* Tarjetas */
@@ -154,5 +154,13 @@ form input{height:46px;border-radius:10px;border:1px solid #d8cbbd;background:va
 .entrega .chico{margin:0}
 .error{color:#9b1c1c;font-weight:600;margin:0;font-size:14px}
 
-.aviso{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--tinta);color:var(--marfil);padding:10px 18px;border-radius:24px;font-size:14px;font-weight:600;z-index:60;box-shadow:0 4px 14px rgb(0 0 0 / .25)}
+.aviso{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:var(--tinta);color:var(--marfil);padding:10px 18px;border-radius:24px;font-size:14px;font-weight:600;z-index:60;box-shadow:0 4px 14px rgb(0 0 0 / .25)}
 @media(prefers-reduced-motion:no-preference){.carrusel{scroll-behavior:smooth}}
+
+/* Regalos de Navidad (temporal) */
+.sec-sub{margin:-6px 0 12px;color:var(--gris)}
+.sec-btn{margin-top:14px;background:var(--blanco);color:var(--ciruela);border:1px solid var(--ciruela)}
+/* Botón flotante de dudas */
+.dudas{position:fixed;right:16px;bottom:16px;z-index:40;display:flex;align-items:center;gap:8px;background:#1E7A46;color:#fff;border-radius:999px;padding:12px 18px;min-height:48px;font-weight:700;font-size:15px;text-decoration:none;box-shadow:0 6px 18px rgb(0 0 0 / .25)}
+.dudas:hover{background:#18663a}
+.pie{padding-bottom:70px}

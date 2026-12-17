@@ -24,7 +24,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&family=Cormorant+Garamond:wght@600&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="estilos.css?v=8">
+<link rel="stylesheet" href="estilos.css?v=10">
 </head>
 <body>
 
@@ -75,6 +75,20 @@
     <div id="pop" class="carrusel"></div>
   </section>
 
+  <!-- Temporal: diciembre 2026 (spec criterio 13) -->
+  <section id="secNav" class="sec" hidden>
+    <div class="sec-h">
+      <h2>Regalos de Navidad</h2>
+      <div class="flechas">
+        <button type="button" id="navPrev" aria-label="Anteriores">‹</button>
+        <button type="button" id="navNext" aria-label="Siguientes">›</button>
+      </div>
+    </div>
+    <p class="sec-sub">Estuches listos para regalar, también en pagos semanales.</p>
+    <div id="nav" class="carrusel"></div>
+    <button type="button" id="verEstuches" class="btn sec-btn">Ver todos los estuches</button>
+  </section>
+
   <section id="secTodo" class="sec" hidden>
     <h2>Todo el catálogo</h2>
     <div id="tipos" class="chips" role="group" aria-label="Tipo de producto"></div>
@@ -87,6 +101,15 @@
       </label>
       <label>Marca
         <select id="fMarca"><option value="">Todas</option></select>
+      </label>
+      <label>Cuota semanal
+        <select id="fCuota">
+          <option value="">Cualquiera</option>
+          <option value="5000">Hasta ₡5.000</option>
+          <option value="8000">Hasta ₡8.000</option>
+          <option value="12000">Hasta ₡12.000</option>
+          <option value="20000">Hasta ₡20.000</option>
+        </select>
       </label>
       <label>Ordenar
         <select id="fOrden">
@@ -174,9 +197,14 @@
   </div>
 </div>
 
+<a id="dudas" class="dudas" href="#" target="_blank" rel="noopener" aria-label="¿Dudas? Escríbenos por WhatsApp">
+  <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3Z"/></svg>
+  <span>¿Dudas?</span>
+</a>
+
 <div id="aviso" class="aviso" role="status" aria-live="polite" hidden></div>
 
-<script src="pedido.js?v=8"></script>
-<script src="app.js?v=8"></script>
+<script src="pedido.js?v=10"></script>
+<script src="app.js?v=10"></script>
 </body>
 </html>

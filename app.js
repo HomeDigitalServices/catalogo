@@ -12,7 +12,7 @@
   const PLANES_TXT = { contado: "De contado", "4": "4 semanas", "8": "8 semanas", "12": "12 semanas" };
 
   let todos = [], porId = new Map(), filtrados = [], mostrados = 0;
-  const f = { q: "", tipo: "", para: "", marca: "", orden: "dest" };
+  const f = { q: "", tipo: "", para: "", marca: "", orden: "dest", cuota: 0 };
   let pedido = { items: {}, plan: "4" };
   let fichaProd = null, fichaCant = 1;
 
@@ -62,6 +62,7 @@
       (!f.tipo || (f.tipo === "outlet" ? p.o : p.c === f.tipo)) &&
       (!f.para || p.g === f.para) &&
       (!f.marca || p.m === f.marca) &&
+      (!f.cuota || p.q["12"] <= f.cuota) &&
       palabras.every(w => p._b.includes(w)));
     const o = f.orden;
     filtrados.sort(
@@ -215,6 +216,16 @@
   $("fPara").addEventListener("change", e => { f.para = e.target.value; aplicar(); });
   $("fMarca").addEventListener("change", e => { f.marca = e.target.value; aplicar(); });
   $("fOrden").addEventListener("change", e => { f.orden = e.target.value; aplicar(); });
+  $("fCuota").addEventListener("change", e => { f.cuota = Number(e.target.value) || 0; aplicar(); });
+  $("navPrev").addEventListener("click", () => $("nav").scrollBy({ left: -$("nav").clientWidth * 0.9 }));
+  $("navNext").addEventListener("click", () => $("nav").scrollBy({ left: $("nav").clientWidth * 0.9 }));
+  $("verEstuches").addEventListener("click", () => {
+    f.tipo = "Estuches";
+    document.querySelectorAll("#tipos button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.tipo === "Estuches")));
+    aplicar();
+    $("secTodo").scrollIntoView({ block: "start" });
+  });
+  $("dudas").href = P.enlaceWhatsApp("Hola Inversiones Home, tengo una pregunta sobre un perfume.");
   $("masBtn").addEventListener("click", mas);
   $("abrirPedido").addEventListener("click", () => { pintarPedido(); abrir("pedido"); });
   $("fMenos").addEventListener("click", () => { fichaCant = Math.max(1, fichaCant - 1); pintarFicha(); });
@@ -261,6 +272,10 @@
       const pop = todos.filter(p => p.pop != null).sort((a, b) => a.pop - b.pop || porPopular(a, b))
         .filter(p => !vistos.has(p.pop) && vistos.add(p.pop)).slice(0, 30);
       $("pop").innerHTML = pop.map(tarjeta).join("");
+      // Regalos de Navidad (temporal, diciembre 2026): estuches más buscados primero.
+      const nav = todos.filter(p => p.c === "Estuches").sort((a, b) => (a.pop ?? 999) - (b.pop ?? 999) || porPopular(a, b)).slice(0, 20);
+      $("nav").innerHTML = nav.map(tarjeta).join("");
+      $("secNav").hidden = !nav.length;
       cargarGuardado(); pintarCuenta();
       $("estado").hidden = true; $("secPop").hidden = !pop.length; $("secTodo").hidden = false;
       aplicar();
