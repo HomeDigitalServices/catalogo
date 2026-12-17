@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Inversiones Home · Perfumes</title>
+<meta name="description" content="Perfumes originales de diseñador y árabes en Costa Rica. Paga de contado o en 4, 8 o 12 pagos semanales y pide por WhatsApp.">
+<meta name="theme-color" content="#4A1F3D">
+<link rel="icon" href="icono.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&family=Cormorant+Garamond:wght@600&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="top-in">
+    <a href="#" class="logo" aria-label="Inversiones Home, inicio">
+      <svg viewBox="0 0 260 86" width="150" height="50" aria-hidden="true">
+        <text x="130" y="20" text-anchor="middle" font-family="Manrope" font-weight="700" font-size="12" letter-spacing="5" fill="#B8873B">INVERSIONES</text>
+        <line x1="40" y1="32" x2="118" y2="32" stroke="#B8873B"/><rect x="125.5" y="27.5" width="9" height="9" transform="rotate(45 130 32)" fill="#B8873B"/><line x1="142" y1="32" x2="220" y2="32" stroke="#B8873B"/>
+        <text x="130" y="76" text-anchor="middle" font-family="Cinzel" font-weight="600" font-size="40" letter-spacing="6" fill="#FAF6F0">HOME</text>
+      </svg>
+    </a>
+    <label class="buscar">
+      <span class="vh">Buscar perfume o marca</span>
+      <input id="q" type="search" placeholder="Buscar perfume o marca" autocomplete="off">
+    </label>
+    <button id="abrirPedido" class="btn-pedido" type="button" aria-label="Ver mi pedido">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 7h12l-1 13H7L6 7Zm3 0a3 3 0 0 1 6 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>Mi pedido</span>
+      <b id="cuenta" class="cuenta" hidden>0</b>
+    </button>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-in">
+    <h1>Perfumes originales, a tu ritmo</h1>
+    <p>Elige tu perfume y págalo de contado o en 4, 8 o 12 pagos semanales.</p>
+    <ol class="pasos">
+      <li><b>1</b> Elige tus perfumes</li>
+      <li><b>2</b> Escoge cómo pagar</li>
+      <li><b>3</b> Envía tu pedido por WhatsApp</li>
+    </ol>
+  </div>
+</section>
+
+<main class="wrap">
+  <p id="estado" class="estado">Cargando catálogo…</p>
+
+  <section id="secPop" class="sec" hidden>
+    <div class="sec-h">
+      <h2>Los más buscados</h2>
+      <div class="flechas">
+        <button type="button" id="popPrev" aria-label="Anteriores">‹</button>
+        <button type="button" id="popNext" aria-label="Siguientes">›</button>
+      </div>
+    </div>
+    <div id="pop" class="carrusel"></div>
+  </section>
+
+  <section id="secTodo" class="sec" hidden>
+    <h2>Todo el catálogo</h2>
+    <div id="tipos" class="chips" role="group" aria-label="Tipo de producto"></div>
+    <div class="filtros">
+      <label>Para
+        <select id="fPara">
+          <option value="">Todos</option>
+          <option>Hombre</option><option>Mujer</option><option>Unisex</option><option>Niños</option>
+        </select>
+      </label>
+      <label>Marca
+        <select id="fMarca"><option value="">Todas</option></select>
+      </label>
+      <label>Ordenar
+        <select id="fOrden">
+          <option value="dest">Destacados</option>
+          <option value="pmen">Precio: menor a mayor</option>
+          <option value="pmay">Precio: mayor a menor</option>
+          <option value="az">Nombre A-Z</option>
+        </select>
+      </label>
+    </div>
+    <p id="conteo" class="conteo"></p>
+    <div id="grid" class="grid"></div>
+    <p id="vacio" class="vacio" hidden>No encontramos ese perfume. Prueba con otra palabra o <a id="vacioWa" href="#" target="_blank" rel="noopener">escríbenos por WhatsApp</a>.</p>
+    <button id="masBtn" class="btn sec-btn" type="button" hidden>Ver más</button>
+  </section>
+</main>
+
+<footer class="pie">
+  <div class="pie-in">
+    <svg viewBox="0 0 110 110" width="56" height="56" aria-hidden="true"><circle cx="55" cy="55" r="52" fill="#4A1F3D" stroke="#B8873B" stroke-width="2"/><circle cx="55" cy="55" r="45" fill="none" stroke="#B8873B" stroke-width=".8" opacity=".6"/><text x="55" y="69" text-anchor="middle" font-family="Cinzel" font-weight="600" font-size="38" letter-spacing="2" fill="#B8873B">IH</text></svg>
+    <div>
+      <p><b>Inversiones Home</b> · Perfumes originales en Costa Rica</p>
+      <p>WhatsApp: <a id="pieWa" href="#" target="_blank" rel="noopener">+506 6096 9455</a></p>
+      <p class="chico">Precios en colones, sujetos a disponibilidad. Las fotos son de referencia.</p>
+    </div>
+  </div>
+</footer>
+
+<!-- Ficha de producto -->
+<div id="ficha" class="capa" hidden>
+  <div class="caja ficha" role="dialog" aria-modal="true" aria-labelledby="fNombre">
+    <button type="button" class="cerrar" data-cerrar aria-label="Cerrar">×</button>
+    <div class="ficha-img"><img id="fImg" alt=""></div>
+    <div class="ficha-b">
+      <p id="fMarcaT" class="marca"></p>
+      <h3 id="fNombre"></h3>
+      <div id="fPlanes" class="planes"></div>
+      <div class="cant">
+        <span>Cantidad</span>
+        <button type="button" id="fMenos" aria-label="Menos">−</button>
+        <b id="fCant">1</b>
+        <button type="button" id="fMas" aria-label="Más">+</button>
+      </div>
+      <button type="button" id="fAgregar" class="btn pri">Agregar a mi pedido</button>
+    </div>
+  </div>
+</div>
+
+<!-- Mi pedido -->
+<div id="pedido" class="capa lado" hidden>
+  <div class="caja panel" role="dialog" aria-modal="true" aria-labelledby="pTitulo">
+    <div class="panel-h">
+      <h3 id="pTitulo">Mi pedido</h3>
+      <button type="button" class="cerrar" data-cerrar aria-label="Cerrar">×</button>
+    </div>
+    <div id="pVacio" class="p-vacio">Tu pedido está vacío. Agrega al menos un perfume.</div>
+    <ul id="pItems" class="items"></ul>
+    <div id="pPago" class="pago">
+      <h4>¿Cómo quieres pagar?</h4>
+      <div id="pPlanes" class="planes elegir" role="radiogroup" aria-label="Forma de pago"></div>
+      <form id="pForm" novalidate>
+        <label>Tu nombre<input id="pNombre" name="nombre" autocomplete="name" required></label>
+        <label>Zona de entrega <small>(opcional)</small><input id="pZona" name="zona" autocomplete="address-level2" placeholder="Ej. Heredia centro"></label>
+        <p id="pError" class="error" hidden></p>
+        <button id="pEnviar" class="btn wa" type="submit">Pedir por WhatsApp</button>
+        <p class="chico">Se abre WhatsApp con tu pedido listo. Solo tienes que tocar enviar.</p>
+      </form>
+    </div>
+  </div>
+</div>
+
+<div id="aviso" class="aviso" role="status" aria-live="polite" hidden></div>
+
+<script src="pedido.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
